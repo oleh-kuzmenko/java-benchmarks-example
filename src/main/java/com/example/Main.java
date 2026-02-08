@@ -1,6 +1,8 @@
 package com.example;
 
-import org.openjdk.jmh.annotations.Mode;
+import java.util.concurrent.TimeUnit;
+
+import org.openjdk.jmh.profile.GCProfiler;
 import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
@@ -10,7 +12,8 @@ public class Main {
     public static void main(String[] args) throws Exception {
         Options options = new OptionsBuilder()
                 .include(BenchmarkConverter.class.getSimpleName())
-                .mode(Mode.All)
+                .timeUnit(TimeUnit.SECONDS)
+                .addProfiler(GCProfiler.class)
                 .forks(1)
                 .build();
 
